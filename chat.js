@@ -89,7 +89,13 @@ function renderMessages() {
         `;
         chatMessages.appendChild(div);
     });
-    chatMessages.scrollTop = chatMessages.scrollHeight;
+    // Scroll to bottom with a slight delay to ensure DOM is updated
+    setTimeout(() => {
+        chatMessages.scrollTo({
+            top: chatMessages.scrollHeight,
+            behavior: 'smooth'
+        });
+    }, 10);
 }
 
 function addSystemMessage(text) {
